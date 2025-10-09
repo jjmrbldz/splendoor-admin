@@ -1,0 +1,6 @@
+export {default as SelectStatusAI} from "./active-inactive"
+export {default as SelectUsers} from "./users"
+export {default as SelectAddDeductType} from "./add-deduct-type"
+export {default as SelectCity} from "./cities"
+export {default as SelectState} from "./state"
+export {default as SelectUserStatus} from "./user-status"

@@ -1,0 +1,27 @@
+
+export const relationshipOptions = [
+  "Parent",
+  "Mother",
+  "Father",
+  "Spouse",
+  "Husband",
+  "Wife",
+  "Son",
+  "Daughter",
+  "Brother",
+  "Sister",
+  "Grandparent",
+  "Grandfather",
+  "Grandmother",
+  "Grandson",
+  "Granddaughter",
+  "Uncle",
+  "Aunt",
+  "Cousin",
+  "Nephew",
+  "Niece",
+  "Friend",
+  "Guardian",
+  "Partner",
+  "Other"
+]
