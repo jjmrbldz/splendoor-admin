@@ -3,7 +3,7 @@ import axiosInstance from "@/lib/axios";
 import { PAGE_LIMIT } from "@/lib/constants";
 import { APIResponse, PaginatedRes, User } from "@/types";
 import { AxiosResponse } from "axios";
-import { parse } from "qs";
+import { stringify } from "qs";
 import useSWR from "swr";
 
 export const getCaregiversAPI = (filters?: object) => {
@@ -17,8 +17,8 @@ export const getCaregiversAPI = (filters?: object) => {
 
   const {query, urlSearch, sortingProps, paginationProps} = useQueryParams(queryParams);
 
-  const fetcher = async ([endpoint, query]: [string, string]) => {
-    const res = await axiosInstance.get<undefined, AxiosResponse<APIResponse<PaginatedRes<User>>>>(`${endpoint}`, parse(query));
+  const fetcher = async ([endpoint]: [string, string]) => {
+    const res = await axiosInstance.get<undefined, AxiosResponse<APIResponse<PaginatedRes<User>>>>(`${endpoint}?${query}`);
     
     return res.data;
   }
@@ -44,4 +44,17 @@ export const getCaregiverAPI = (id?: string) => {
   });
 
   return { swr }
+}
+
+export const getAllCaregiversAPI = async () => {
+  
+  const queryParams = {
+    search: "",
+    page: 1,
+    limit: PAGE_LIMIT,
+  };
+
+  const res = await axiosInstance.get<undefined, AxiosResponse<APIResponse<PaginatedRes<User>>>>(`/user/caregiver-list?${stringify(queryParams)}`);
+
+  return res.data;
 }

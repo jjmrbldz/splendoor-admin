@@ -1,9 +1,9 @@
-import { User } from "@/types";
+import { RequestedCareConcerningCare, User } from "@/types";
 
 
-const UserAddress = ({record}:{record: User}) => (
+const UserAddress = ({record}:{record: User | RequestedCareConcerningCare}) => (
   `
-  ${record.addressLine1}, ${record.addressLine2 && `${record.addressLine2},`} ${record.city}, ${record.stateCode}, ${record.zipCode} 
+  ${record.addressLine1}, ${record.addressLine2 ? `${record.addressLine2},` : ""} ${record.city}, ${record.stateCode || "CA"}, ${record.zipCode} 
 
   `
 );

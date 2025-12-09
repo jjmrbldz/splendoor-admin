@@ -15,3 +15,4 @@ export * from './adjustment';
 export * from './level';
 export * from './login-logs';
 export * from './comments';
+export * from './care-plan';

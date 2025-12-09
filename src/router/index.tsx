@@ -4,8 +4,10 @@ import { ErrorModal } from "../components";
 import {
   CaregiverFormPage,
   CaregiverList, 
+  EditRequestedCare, 
   LoginPage, 
-  NotFoundPage, 
+  NotFoundPage,
+  RequestedCareList, 
 } from "@/pages";
 
 const router = createBrowserRouter([
@@ -18,7 +20,7 @@ const router = createBrowserRouter([
         index: true, 
         element: <CaregiverList /> 
       },
-       {
+      {
         path: 'caregivers',
         children: [
           {
@@ -32,6 +34,19 @@ const router = createBrowserRouter([
           {
             path: 'edit/:id',
             element: <CaregiverFormPage />,
+          },
+        ]
+      },
+      {
+        path: 'care-plan',
+        children: [
+          {
+            index: true,
+            element: <RequestedCareList />
+          },
+          {
+            path: 'edit/:id',
+            element: <EditRequestedCare />,
           },
         ]
       },

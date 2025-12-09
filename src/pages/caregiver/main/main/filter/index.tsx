@@ -7,14 +7,14 @@ import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 interface FormProps{
-  tc_title_kor: string,
+  search: string,
 }
 
 const Filter = ({urlSearch}: {urlSearch: QueryString.ParsedQs}) => {
   const t = useTranslate();
   const form = useForm<FormProps>({
     initialValues: {
-      tc_title_kor: "",
+      search: "",
     }
   });
   const { pathname } = useLocation();
@@ -49,7 +49,7 @@ const Filter = ({urlSearch}: {urlSearch: QueryString.ParsedQs}) => {
             // label={t("Title")}
             size="sm"
             placeholder={t("Search caregiver")}
-            {...form.getInputProps("tc_title_kor")}
+            {...form.getInputProps("search")}
             rightSection={<Search color='var(--mantine-color-blue-5)' />}
           />
         </Grid.Col>

@@ -1,10 +1,10 @@
 import useTranslate from "@/hooks/useTranslation";
 import { useAppData } from "@/store/appdata";
-import { UserData } from "@/types";
+import { User } from "@/types";
 import { Select, SelectProps } from "@mantine/core"
 
 interface Props extends SelectProps{
-  returnValue?: keyof UserData;
+  returnValue?: keyof User;
 }
 
 const SelectUsers = ({returnValue = "id", ...selectProps}: Props) => {
@@ -13,8 +13,9 @@ const SelectUsers = ({returnValue = "id", ...selectProps}: Props) => {
 
   return (
     <Select
-      label={t("Users")}
-      data={appData.users.data.map(item => ({label: `${item.tu_username} (${item.tu_nickname})`, value: String(item[returnValue])}))}
+      label={t("Caregiver")}
+      placeholder="Select caregiver"
+      data={appData.caregivers.data.map(item => ({label: `${item.firstName} ${item.lastName} ($${item.rate}/hr)`, value: String(item[returnValue])}))}
       disabled={!allLoaded}
       searchable
       {...selectProps}

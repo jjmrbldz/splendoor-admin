@@ -1,5 +1,6 @@
 import { links } from "@/layout/sidebar/menu/links-list";
-import dayjs from "dayjs";
+import dayjs from "../dayjs";
+import { GroupedSchedule, RawSchedule } from "@/types";
 
 export function formatDate(date: string, format: string = "YYYY-MM-DD HH:mm:ss") {
   if (!date) return '-';
@@ -66,4 +67,69 @@ export function extractAndTruncateFilename(
 
   const truncated = `${name.slice(0, start)}...${name.slice(-end)}${ext}`;
   return truncated;
+}
+
+export function getDayLabel(d: number) {
+  return dayjs().day(d - 1).format("dddd");
+}
+
+export function formatTime(time: string, format: string = "h:mm A") {
+  return dayjs(time, "HH:mm").format(format);
+}
+
+export function getHourDuration(from: string, to: string, suffix: string = "hrs") {
+  const start = dayjs(from, "HH:mm");
+  const end = dayjs(to, "HH:mm");
+
+  const diffMs = end.diff(start); // in milliseconds
+  const hours = dayjs.duration(diffMs).asHours();
+
+  return `${hours}${suffix}`
+}
+
+export function getAge(birthdate: string | Date): number {
+  const bday = dayjs(birthdate);
+  if (!bday.isValid()) return 0;
+
+  return dayjs().diff(bday, "year");
+}
+
+
+/**
+ * Groups care schedules by a chosen key: "date" or "dayOfWeek"
+ */
+export function groupCareSchedules(
+  items: RawSchedule[],
+  groupBy: "date" | "dayOfWeek"
+): GroupedSchedule[] {
+  const map = new Map<string | number | null, GroupedSchedule>();
+
+  for (const item of items) {
+    const key = item[groupBy];
+
+    if (!map.has(key)) {
+      map.set(key, {
+        // id: item.id ?? null,
+        date: item.date,
+        dayOfWeek: item.dayOfWeek,
+        timeSlots: [],
+      });
+    }
+
+    const group = map.get(key)!;
+
+    group.timeSlots.push({
+      id: item.id,
+      caregiverId: String(item.caregiverId),
+      from: item.fromTime,
+      to: item.toTime,
+    });
+  }
+
+  return Array.from(map.values());
+}
+
+export function autoGroupCareSchedules(items: RawSchedule[]): GroupedSchedule[] {
+  const groupBy = items.some(i => i.date) ? "date" : "dayOfWeek";
+  return groupCareSchedules(items, groupBy as "date" | "dayOfWeek");
 }

@@ -1,5 +1,4 @@
 import {
-  Bath,
   Calendar,
   HandCoins,
   Heart,
@@ -36,11 +35,11 @@ export const links: LinkProps[] = [
     label: "Requested Care", 
     icon: <Calendar size={20} /> 
   },
-  { 
-    to: "/services", 
-    label: "Services", 
-    icon: <Bath size={20} /> 
-  },
+  // { 
+  //   to: "/services", 
+  //   label: "Services", 
+  //   icon: <Bath size={20} /> 
+  // },
   { 
     to: "/invoice", 
     label: "Invoicing", 
