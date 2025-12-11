@@ -116,6 +116,11 @@ export interface RequestedCare {
   careServices: CareService[];
   careSchedule: Schedule[];
   invoice: CarePlanInvoice[];
+  attachments: {
+    attachment1: string;
+    attachment2: string;
+    attachment3: string;
+  }
 }
 
 export type CarePlanSchema = z.infer<typeof carePlanSchema>;
