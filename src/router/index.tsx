@@ -5,6 +5,8 @@ import {
   CaregiverFormPage,
   CaregiverList, 
   EditRequestedCare, 
+  InvoiceList, 
+  IssueInvoice, 
   LoginPage, 
   NotFoundPage,
   RequestedCareList, 
@@ -47,6 +49,19 @@ const router = createBrowserRouter([
           {
             path: 'edit/:id',
             element: <EditRequestedCare />,
+          },
+        ]
+      },
+      {
+        path: 'invoice',
+        children: [
+          {
+            index: true,
+            element: <InvoiceList />
+          },
+          {
+            path: 'issue/:requestedCareId',
+            element: <IssueInvoice />,
           },
         ]
       },

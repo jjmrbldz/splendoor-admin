@@ -60,6 +60,16 @@ export interface CareService {
   rate: string; // from API as string: "0.00"
 }
 
+export interface CarePlanInvoice {
+  id: number;
+  requestedCareId: number;
+  invoiceNo: number;
+  invoiceDate: string;
+  dueDate: string;
+  statusId: number;
+  totalAmountDue: string;
+}
+
 // 🔹 Care Schedule
 export interface RequestedCareSchedule {
   id: number;
@@ -105,6 +115,7 @@ export interface RequestedCare {
   careNeeds: CareNeed[];
   careServices: CareService[];
   careSchedule: Schedule[];
+  invoice: CarePlanInvoice[];
 }
 
 export type CarePlanSchema = z.infer<typeof carePlanSchema>;

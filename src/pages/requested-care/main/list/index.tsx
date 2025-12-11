@@ -11,6 +11,7 @@ import { KeyedMutator } from "swr";
 import { useState } from "react";
 import { ActionIcon } from "@mantine/core";
 import { ChevronRight } from "lucide-react";
+import InvoiceDetails from "@/components/ui/invoice-details";
 
 
 const List = ({
@@ -156,7 +157,7 @@ const List = ({
         { 
           accessor: 'rate',
           title: t('Rate'),
-          render: ({rate}) => rate !== "0.00" ? <NumberFormatter value={rate} prefix="$ " suffix="/hr" thousandSeparator style={{fontWeight: "medium"}} /> : "TBD",
+          render: ({rate}) => rate !== "0.00" ? <NumberFormatter value={rate} prefix="$ " suffix="/hr" thousandSeparator style={{fontWeight: 500}} /> : "TBD",
           noWrap: true
         },
       ],
@@ -211,6 +212,12 @@ const List = ({
                     <CareNeedList data={record.careNeeds} />
                     <CareServiceList data={record.careServices} />
                   </Group>
+                </Card>
+              </Grid.Col>
+              <Grid.Col span={6}>
+                <Text c={"dimmed"} fw={500}>Invoice</Text>
+                <Card shadow="none" bg={"gray.0"}>
+                  <InvoiceDetails data={record} />
                 </Card>
               </Grid.Col>
             </Grid>
