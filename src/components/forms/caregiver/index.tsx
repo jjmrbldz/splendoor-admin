@@ -2,7 +2,7 @@ import { AvatarUpload, FileUpload, SelectCity, SelectState, SelectUserStatus } f
 import useTranslate from "@/hooks/useTranslation";
 import { relationshipOptions } from "@/lib/constants";
 import { TCaregiverBody } from "@/types";
-import { Divider, Grid, NumberInput, Select, Switch, Text, TextInput, Title } from "@mantine/core";
+import { Divider, Grid, NumberInput, Select, Switch, Text, Textarea, TextInput, Title } from "@mantine/core";
 import { DateInput } from "@mantine/dates";
 import { UseFormReturnType } from "@mantine/form";
 import { Calendar, DollarSign, Hash, VenusAndMars } from "lucide-react";
@@ -193,6 +193,18 @@ const CaregiverForm = ({form, isEditing}: Props) => {
                 const onlyNums = e.currentTarget.value.replace(/\D/g, "");
                 form.setFieldValue("zipCode", onlyNums);
               }}
+            />
+          </Grid.Col>
+          <Grid.Col span={12}>  
+            <Divider my={"lg"} />
+          </Grid.Col>
+          <Grid.Col span={12}>
+            <Textarea
+              label="About"
+              id="otherRemarks"
+              placeholder="Write some thing abou him/her"
+              {...form.getInputProps("otherRemarks")}
+              rows={3}
             />
           </Grid.Col>
           

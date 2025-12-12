@@ -20,6 +20,7 @@ export const caregiverInitVals: TCaregiverBody = {
   "stateId": "1",
   "countryId": 1,
   "zipCode": "",
+  "otherRemarks": "",
   "emergencyContact": {
     "fullName": "",
     "relationship": "",

@@ -23,6 +23,7 @@ export const CaregiverBody = z.object({
   stateId: z.string().min(1, "State is required"),
   countryId: z.number().int().min(1, "Country is required"),
   zipCode: z.string().min(1, "Zip code is required."),
+  otherRemarks: z.string().nullish(),
   emergencyContact: z.object({
     fullName: z.string().min(1, "Name is required."),
     relationship: z.string().min(1, "Relationship is required."),
