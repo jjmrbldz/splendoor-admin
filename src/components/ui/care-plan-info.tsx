@@ -4,6 +4,7 @@ import { Anchor, Box, Card, Grid, Text } from "@mantine/core";
 import UserAddress from "./address";
 import CarePlanDateRange from "./care-plan-date";
 import { MEDIA_URL } from "@/lib/constants";
+import NumberFormatter from "./number-formatter";
 
 
 export default function CarePlainInfo({data}:{data: RequestedCare}) {
@@ -43,9 +44,13 @@ export default function CarePlainInfo({data}:{data: RequestedCare}) {
               />
               {" "}<Text fz={"sm"} component="span" fw={"bold"}>({data.careType})</Text>
             </Grid.Col>
-            <Grid.Col span={6}>
+            <Grid.Col span={4}>
               <Text c={"dimmed"} fz={"sm"} fw={500}>Payment Term</Text>
               {data.paymentTerm} {(data.paymentDay && data.paymentTermId !== 1) ? `- every ${data.paymentDay}` : ""}
+            </Grid.Col>
+            <Grid.Col span={2}>
+              <Text c={"dimmed"} fz={"sm"} fw={500}>Rate</Text>
+              <NumberFormatter value={data.rate} prefix="$ " suffix="/hr" thousandSeparator style={{fontWeight: 500}} />
             </Grid.Col>
             <Grid.Col span={6}>
               <Text c={"dimmed"} fz={"sm"} fw={500}>Goals</Text>
@@ -53,7 +58,7 @@ export default function CarePlainInfo({data}:{data: RequestedCare}) {
             </Grid.Col>
             <Grid.Col span={6}>
               <Text c={"dimmed"} fz={"sm"} fw={500}>Other remarks</Text>
-              {data.goals}
+              {data.otherRemarks}
             </Grid.Col>
           </Grid>
         </Card>

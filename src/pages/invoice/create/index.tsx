@@ -161,7 +161,7 @@ export default function IssueInvoice() {
                         </Grid.Col>
                         <Grid.Col span={2}>
                           <NumberInput
-                            label="Hours"
+                            label="Hours / Miles"
                             {...form.getInputProps(`invoiceItems.${index}.hours`)}
                             onChange={(value) => {
                               const num = typeof value === "number" ? value : Number(value) || 0;
