@@ -17,3 +17,5 @@ export * from './login-logs';
 export * from './comments';
 export * from './care-plan';
 export * from './invoice';
+export * from './reviews';
+export * from './payment';

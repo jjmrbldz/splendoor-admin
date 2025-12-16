@@ -4,12 +4,15 @@ import { ErrorModal } from "../components";
 import {
   CaregiverFormPage,
   CaregiverList, 
+  ClientList, 
   EditRequestedCare, 
   InvoiceList, 
   IssueInvoice, 
   LoginPage, 
   NotFoundPage,
-  RequestedCareList, 
+  PaymentTransactionList,
+  RequestedCareList,
+  ReviewList, 
 } from "@/pages";
 
 const router = createBrowserRouter([
@@ -62,6 +65,33 @@ const router = createBrowserRouter([
           {
             path: 'issue/:requestedCareId',
             element: <IssueInvoice />,
+          },
+        ]
+      },
+      {
+        path: 'reviews',
+        children: [
+          {
+            index: true,
+            element: <ReviewList />
+          },
+        ]
+      },
+      {
+        path: 'clients',
+        children: [
+          {
+            index: true,
+            element: <ClientList />
+          },
+        ]
+      },
+      {
+        path: 'payments',
+        children: [
+          {
+            index: true,
+            element: <PaymentTransactionList />
           },
         ]
       },

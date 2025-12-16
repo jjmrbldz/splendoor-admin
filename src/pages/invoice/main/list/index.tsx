@@ -1,4 +1,4 @@
-import { Gender, InvoiceStatusBadge, NumberFormatter, TableEmptyState, UserEmail } from "@/components"
+import { CustomImage, Gender, InvoiceStatusBadge, NumberFormatter, PaymentActions, PaymentStatusBadge, TableEmptyState, UserEmail } from "@/components"
 import useTranslate from "@/hooks/useTranslation"
 import { formatDate } from "@/lib/utils";
 import { APIResponse, InvoiceDetails, PaginatedRes, TablePaginationProps } from "@/types";
@@ -44,7 +44,7 @@ const List = ({
                 variant="subtle"
                 radius="xl"
                 onClick={(e) => {
-                  e.stopPropagation(); // don't trigger row click
+                  e.stopPropagation();
                   setExpandedRecordIds((prev) =>
                     isExpanded
                       ? prev.filter((id) => id !== record.id)
@@ -68,7 +68,7 @@ const List = ({
     {
       id: 'invoice',
       title: "Invoice",
-      style: { textAlign: "center", 
+      style: { textAlign: "left", 
         // backgroundColor: "var(--mantine-color-yellow-1) !important", 
         // borderBottom: 0 
       },
@@ -108,7 +108,7 @@ const List = ({
     {
       id: 'client',
       title: "Client",
-      style: { textAlign: "center", 
+      style: { textAlign: "left", 
         // backgroundColor: "var(--mantine-color-yellow-1) !important", 
         // borderRight: 1 
       },
@@ -128,34 +128,53 @@ const List = ({
           ),
         }, 
         { 
-          accessor: 'client.phone',
-          title: t('Phone'),
-        }, 
-        { 
           accessor: 'email',
-          title: t('Email'),
-          render: ({client}) => <UserEmail email={client.email!} />,
+          title: t('Contact'),
+          render: ({client}) => (
+            <>
+              <UserEmail email={client.email!} />
+              <div className="">{client?.phone}</div>
+            </>
+          ),
         }, 
       ],
     },       
-    // {
-    //   id: 'actions',
-    //   title: "",
-    //   columns: [
-    //     { 
-    //       accessor: 'actions',
-    //       title: t('Actions'),
-    //       textAlign: 'center',
-    //       render: (record) => (
-    //         <Group gap={'xs'} justify="center" wrap="nowrap">
-    //           <EditRowButton path={`edit/${record.id}`} />
-    //           {/* <ActionIcon variant="outline" radius="xl" color="blue" children={<Pencil size={14} />} onClick={() => handleOpen(record)} /> */}
-    //           {/* <DeleteRowButton id={record.id} deleteAPI={deleteLevelAPI} successCallback={mutate} /> */}
-    //         </Group>
-    //       )
-    //     },
-    //   ],
-    // },
+    {
+      id: 'payment',
+      title: "Payment",
+      columns: [
+        { 
+          accessor: 'paymentStatusId',
+          title: t('Status'),
+          textAlign: 'center',
+          render: ({paymentStatusId}) => paymentStatusId ? <PaymentStatusBadge status={paymentStatusId}  /> : "-",
+        },
+        { 
+          accessor: 'paymentAmount',
+          title: t('Amount'),
+          textAlign: 'center',
+          render: ({paymentAmount}) => paymentAmount ? <NumberFormatter value={paymentAmount} prefix="$ " thousandSeparator style={{fontWeight: 500, textWrap: "nowrap"}} /> : "-",
+        },
+        { 
+          accessor: 'paymentAttachment',
+          title: t('Proof of payment'),
+          render: ({paymentAttachment}) => paymentAttachment ? <CustomImage file={paymentAttachment} /> : "-"
+        },
+        { 
+          accessor: 'paymentDate',
+          title: t('Date'),
+          render: ({paymentDate}) => formatDate(paymentDate, "MMM. DD, YYYY HH:mm a"),
+          noWrap: true,
+        },  
+          
+        { 
+          accessor: 'actions',
+          title: t('Actions'),
+          textAlign: 'center',
+          render: (record) => record.paymentId ? <PaymentActions data={record} mutate={mutate} /> : ""
+        },
+      ],
+    },
     
   ];
 
@@ -172,7 +191,7 @@ const List = ({
         minHeight={300}
         records={list}
         rowExpansion={{
-          allowMultiple: true,
+          // allowMultiple: true,
           expanded: {
             recordIds: expandedRecordIds,
             onRecordIdsChange: setExpandedRecordIds,

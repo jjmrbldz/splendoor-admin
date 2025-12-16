@@ -13,6 +13,11 @@ export interface InvoiceDetails {
   client: InvoiceClient;
   requestedCarePlan: RequestedCarePlanSummary;
   invoiceItems: InvoiceItem[];
+  paymentAmount: string;
+  paymentDate: string;
+  paymentId: number;
+  paymentStatusId: number;
+  paymentAttachment: string;
 }
 
 export interface InvoiceClient {

@@ -4,6 +4,7 @@ import {
   Heart,
   Receipt,
   UserPen,
+  UserStar
 } from "lucide-react";
 import { ReactNode } from "react";
 
@@ -34,6 +35,11 @@ export const links: LinkProps[] = [
     to: "/care-plan", 
     label: "Requested Care", 
     icon: <Calendar size={20} /> 
+  },
+  { 
+    to: "/reviews", 
+    label: "Reviews", 
+    icon: <UserStar size={20} />
   },
   // { 
   //   to: "/services", 
