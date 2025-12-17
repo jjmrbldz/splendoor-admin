@@ -23,6 +23,7 @@ const SideNavBottom = () => {
         color="inherit"
         bg={"transparent"}
         bd={0}
+        display={"none"}
         onClick={() => setColorScheme(isLight ? "dark" : "light")} 
       >
         {t(isLight ? "Light" : "Dark")}
