@@ -48,7 +48,7 @@ const Filter = ({urlSearch}: {urlSearch: QueryString.ParsedQs}) => {
           <TextInput
             // label={t("Title")}
             size="sm"
-            placeholder={t("Search caregiver")}
+            placeholder={t("Search client")}
             {...form.getInputProps("search")}
             rightSection={<Search color='var(--mantine-color-blue-5)' />}
           />
